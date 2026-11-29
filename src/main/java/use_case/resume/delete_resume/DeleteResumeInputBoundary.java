@@ -5,10 +5,10 @@ package use_case.resume.delete_resume;
  */
 public interface DeleteResumeInputBoundary {
 
-    /**
-     * Executes the Delete Resume use case.
-     *
-     * @param inputData the input data for this use case
-     */
-    void execute(DeleteResumeInputData inputData);
+  /**
+   * Executes the Delete Resume use case.
+   *
+   * @param inputData the input data for this use case
+   */
+  void execute(DeleteResumeInputData inputData);
 }

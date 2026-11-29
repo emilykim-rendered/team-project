@@ -5,8 +5,8 @@ package use_case.resume.view_resume;
  */
 public interface ViewResumeInputBoundary {
 
-    /**
-     * Executes the View Resume use case.
-     */
-    void execute();
+  /**
+   * Executes the View Resume use case.
+   */
+  void execute();
 }

@@ -8,8 +8,8 @@ import java.util.List;
  */
 public interface ViewResumeDataAccessInterface {
 
-    /**
-     * Returns the list of all Resumes.
-     */
-    List<Resume> findAll();
+  /**
+   * Returns the list of all Resumes.
+   */
+  List<Resume> findAll();
 }

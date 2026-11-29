@@ -5,17 +5,17 @@ package use_case.resume.create_resume;
  */
 public interface CreateResumeOutputBoundary {
 
-    /**
-     * Prepares the success view.
-     *
-     * @param outputData the output data
-     */
-    void prepareSuccessView(CreateResumeOutputData outputData);
+  /**
+   * Prepares the success view.
+   *
+   * @param outputData the output data
+   */
+  void prepareSuccessView(CreateResumeOutputData outputData);
 
-    /**
-     * Prepares the failure view.
-     *
-     * @param error the error message
-     */
-    void prepareFailView(String error);
+  /**
+   * Prepares the failure view.
+   *
+   * @param error the error message
+   */
+  void prepareFailView(String error);
 }

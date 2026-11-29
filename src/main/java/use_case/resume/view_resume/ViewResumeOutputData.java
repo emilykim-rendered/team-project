@@ -1,7 +1,6 @@
 package use_case.resume.view_resume;
 
 import entity.Resume;
-
 import java.util.List;
 
 /**
@@ -9,13 +8,13 @@ import java.util.List;
  */
 public class ViewResumeOutputData {
 
-    private final List<Resume> resumes;
+  private final List<Resume> resumes;
 
-    public ViewResumeOutputData(List<Resume> resumes) {
-        this.resumes = List.copyOf(resumes);
-    }
+  public ViewResumeOutputData(List<Resume> resumes) {
+    this.resumes = List.copyOf(resumes);
+  }
 
-    public List<Resume> getResumes() {
-        return resumes;
-    }
+  public List<Resume> getResumes() {
+    return resumes;
+  }
 }

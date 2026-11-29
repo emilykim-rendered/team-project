@@ -1,7 +1,6 @@
 package use_case.resume.import_resume;
 
 import entity.Resume;
-
 import java.time.LocalDate;
 import java.util.UUID;
 
@@ -10,46 +9,46 @@ import java.util.UUID;
  */
 public class ImportResumeInteractor implements ImportResumeInputBoundary {
 
-    private final ImportResumeDataAccessInterface resumeDataAccessObject;
-    private final ImportResumeOutputBoundary outputBoundary;
+  private final ImportResumeDataAccessInterface resumeDataAccessObject;
+  private final ImportResumeOutputBoundary outputBoundary;
 
-    public ImportResumeInteractor(
-            ImportResumeDataAccessInterface resumeDataAccessObject,
-            ImportResumeOutputBoundary outputBoundary) {
-        this.resumeDataAccessObject = resumeDataAccessObject;
-        this.outputBoundary = outputBoundary;
+  public ImportResumeInteractor(
+      ImportResumeDataAccessInterface resumeDataAccessObject,
+      ImportResumeOutputBoundary outputBoundary) {
+    this.resumeDataAccessObject = resumeDataAccessObject;
+    this.outputBoundary = outputBoundary;
+  }
+
+  @Override
+  public void execute(ImportResumeInputData inputData) {
+
+    if (inputData.getName() == null || inputData.getName().isBlank()) {
+      outputBoundary.prepareFailView("Resume name cannot be empty.");
+      return;
     }
 
-    @Override
-    public void execute(ImportResumeInputData inputData) {
+    byte[] pdf = inputData.getPdf();
 
-        if (inputData.getName() == null || inputData.getName().isBlank()) {
-            outputBoundary.prepareFailView("Resume name cannot be empty.");
-            return;
-        }
-
-        byte[] pdf = inputData.getPdf();
-
-        if (pdf.length < 5
-                || pdf[0] != '%'
-                || pdf[1] != 'P'
-                || pdf[2] != 'D'
-                || pdf[3] != 'F'
-                || pdf[4] != '-') {
-            outputBoundary.prepareFailView("Invalid PDF file.");
-            return;
-        }
-
-        String id = UUID.randomUUID().toString();
-        String name = inputData.getName();
-        LocalDate date = LocalDate.now();
-
-        Resume resume = new Resume(id, name, date, pdf);
-        resumeDataAccessObject.save(resume);
-
-        ImportResumeOutputData outputData =
-                new ImportResumeOutputData(id, name, date);
-
-        outputBoundary.prepareSuccessView(outputData);
+    if (pdf.length < 5
+        || pdf[0] != '%'
+        || pdf[1] != 'P'
+        || pdf[2] != 'D'
+        || pdf[3] != 'F'
+        || pdf[4] != '-') {
+      outputBoundary.prepareFailView("Invalid PDF file.");
+      return;
     }
+
+    String id = UUID.randomUUID().toString();
+    String name = inputData.getName();
+    LocalDate date = LocalDate.now();
+
+    Resume resume = new Resume(id, name, date, pdf);
+    resumeDataAccessObject.save(resume);
+
+    ImportResumeOutputData outputData =
+        new ImportResumeOutputData(id, name, date);
+
+    outputBoundary.prepareSuccessView(outputData);
+  }
 }

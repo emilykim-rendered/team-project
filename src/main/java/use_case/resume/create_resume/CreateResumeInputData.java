@@ -5,19 +5,19 @@ package use_case.resume.create_resume;
  */
 public class CreateResumeInputData {
 
-    private final String name;
-    private final byte[] pdf;
+  private final String name;
+  private final byte[] pdf;
 
-    public CreateResumeInputData(String name, byte[] pdf) {
-        this.name = name;
-        this.pdf = pdf.clone();
-    }
+  public CreateResumeInputData(String name, byte[] pdf) {
+    this.name = name;
+    this.pdf = pdf.clone();
+  }
 
-    public String getName() {
-        return name;
-    }
+  public String getName() {
+    return name;
+  }
 
-    public byte[] getPdf() {
-        return pdf.clone();
-    }
+  public byte[] getPdf() {
+    return pdf.clone();
+  }
 }

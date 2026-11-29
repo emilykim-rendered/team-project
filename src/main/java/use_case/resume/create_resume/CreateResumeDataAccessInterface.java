@@ -7,9 +7,10 @@ import entity.Resume;
  */
 public interface CreateResumeDataAccessInterface {
 
-    /**
-     * Updates the system to record this user's resume.
-     * @param resume the Resume to be saved.
-     */
-    void save(Resume resume);
+  /**
+   * Updates the system to record this user's resume.
+   *
+   * @param resume the Resume to be saved.
+   */
+  void save(Resume resume);
 }

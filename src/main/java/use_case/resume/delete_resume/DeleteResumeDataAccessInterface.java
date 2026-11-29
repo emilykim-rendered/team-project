@@ -8,15 +8,17 @@ import java.util.Optional;
  */
 public interface DeleteResumeDataAccessInterface {
 
-    /**
-     * Searches for resume with given id.
-     * @param id the id of the Resume that is being found.
-     */
-    Optional<Resume> findById(String id);
+  /**
+   * Searches for resume with given id.
+   *
+   * @param id the id of the Resume that is being found.
+   */
+  Optional<Resume> findById(String id);
 
-    /**
-     * Updates the system to delete the resume with the given id.
-     * @param id the id of the Resume that will be deleted.
-     */
-    void delete(String id);
+  /**
+   * Updates the system to delete the resume with the given id.
+   *
+   * @param id the id of the Resume that will be deleted.
+   */
+  void delete(String id);
 }

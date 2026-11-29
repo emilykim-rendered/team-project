@@ -5,10 +5,10 @@ package use_case.resume.create_resume;
  */
 public interface CreateResumeInputBoundary {
 
-    /**
-     * Execute the Create Resume Use Case.
-     *
-     * @param createResumeInputData the input data for this use case
-     */
-    void execute(CreateResumeInputData createResumeInputData);
+  /**
+   * Execute the Create Resume Use Case.
+   *
+   * @param createResumeInputData the input data for this use case
+   */
+  void execute(CreateResumeInputData createResumeInputData);
 }

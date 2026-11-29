@@ -5,10 +5,10 @@ package use_case.resume.import_resume;
  */
 public interface ImportResumeInputBoundary {
 
-    /**
-     * Executes the Import Resume use case.
-     *
-     * @param inputData the input data for this use case
-     */
-    void execute(ImportResumeInputData inputData);
+  /**
+   * Executes the Import Resume use case.
+   *
+   * @param inputData the input data for this use case
+   */
+  void execute(ImportResumeInputData inputData);
 }

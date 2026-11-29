@@ -7,25 +7,25 @@ import java.time.LocalDate;
  */
 public class ImportResumeOutputData {
 
-    private final String id;
-    private final String name;
-    private final LocalDate date;
+  private final String id;
+  private final String name;
+  private final LocalDate date;
 
-    public ImportResumeOutputData(String id, String name, LocalDate date) {
-        this.id = id;
-        this.name = name;
-        this.date = date;
-    }
+  public ImportResumeOutputData(String id, String name, LocalDate date) {
+    this.id = id;
+    this.name = name;
+    this.date = date;
+  }
 
-    public String getId() {
-        return id;
-    }
+  public String getId() {
+    return id;
+  }
 
-    public String getName() {
-        return name;
-    }
+  public String getName() {
+    return name;
+  }
 
-    public LocalDate getDate() {
-        return date;
-    }
+  public LocalDate getDate() {
+    return date;
+  }
 }

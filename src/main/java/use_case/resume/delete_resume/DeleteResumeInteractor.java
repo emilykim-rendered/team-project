@@ -1,7 +1,6 @@
 package use_case.resume.delete_resume;
 
 import entity.Resume;
-
 import java.util.Optional;
 
 /**
@@ -9,38 +8,38 @@ import java.util.Optional;
  */
 public class DeleteResumeInteractor implements DeleteResumeInputBoundary {
 
-    private final DeleteResumeDataAccessInterface resumeDataAccessObject;
-    private final DeleteResumeOutputBoundary outputBoundary;
+  private final DeleteResumeDataAccessInterface resumeDataAccessObject;
+  private final DeleteResumeOutputBoundary outputBoundary;
 
-    public DeleteResumeInteractor(
-            DeleteResumeDataAccessInterface resumeDataAccessObject,
-            DeleteResumeOutputBoundary outputBoundary) {
-        this.resumeDataAccessObject = resumeDataAccessObject;
-        this.outputBoundary = outputBoundary;
+  public DeleteResumeInteractor(
+      DeleteResumeDataAccessInterface resumeDataAccessObject,
+      DeleteResumeOutputBoundary outputBoundary) {
+    this.resumeDataAccessObject = resumeDataAccessObject;
+    this.outputBoundary = outputBoundary;
+  }
+
+  @Override
+  public void execute(DeleteResumeInputData inputData) {
+
+    String id = inputData.getId();
+
+    if (id == null || id.isBlank()) {
+      outputBoundary.prepareFailView("Resume ID cannot be empty.");
+      return;
     }
 
-    @Override
-    public void execute(DeleteResumeInputData inputData) {
+    Optional<Resume> resume = resumeDataAccessObject.findById(id);
 
-        String id = inputData.getId();
-
-        if (id == null || id.isBlank()) {
-            outputBoundary.prepareFailView("Resume ID cannot be empty.");
-            return;
-        }
-
-        Optional<Resume> resume = resumeDataAccessObject.findById(id);
-
-        if (resume.isEmpty()) {
-            outputBoundary.prepareFailView("Resume not found.");
-            return;
-        }
-
-        resumeDataAccessObject.delete(id);
-
-        DeleteResumeOutputData outputData =
-                new DeleteResumeOutputData(id);
-
-        outputBoundary.prepareSuccessView(outputData);
+    if (resume.isEmpty()) {
+      outputBoundary.prepareFailView("Resume not found.");
+      return;
     }
+
+    resumeDataAccessObject.delete(id);
+
+    DeleteResumeOutputData outputData =
+        new DeleteResumeOutputData(id);
+
+    outputBoundary.prepareSuccessView(outputData);
+  }
 }

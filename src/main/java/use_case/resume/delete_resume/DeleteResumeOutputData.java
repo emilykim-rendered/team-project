@@ -5,13 +5,13 @@ package use_case.resume.delete_resume;
  */
 public class DeleteResumeOutputData {
 
-    private final String id;
+  private final String id;
 
-    public DeleteResumeOutputData(String id) {
-        this.id = id;
-    }
+  public DeleteResumeOutputData(String id) {
+    this.id = id;
+  }
 
-    public String getId() {
-        return id;
-    }
+  public String getId() {
+    return id;
+  }
 }
