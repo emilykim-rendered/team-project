@@ -1,0 +1,17 @@
+package use_case.resume.delete_resume;
+
+/**
+ * Stores the input data for deleting a resume.
+ */
+public class DeleteResumeInputData {
+
+    private final String id;
+
+    public DeleteResumeInputData(String id) {
+        this.id = id;
+    }
+
+    public String getId() {
+        return id;
+    }
+}
