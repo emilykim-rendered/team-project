@@ -1,6 +1,7 @@
 package use_case.resume.import_resume;
 
 import entity.Resume;
+import entity.User;
 import java.time.LocalDate;
 import java.util.UUID;
 
@@ -11,18 +12,22 @@ public class ImportResumeInteractor implements ImportResumeInputBoundary {
 
   private final ImportResumeDataAccessInterface resumeDataAccessObject;
   private final ImportResumeOutputBoundary outputBoundary;
+  private final User owner;
 
   /**
    * Constructs the interactor.
    *
    * @param resumeDataAccessObject the DAO used to persist the resume
    * @param outputBoundary the presenter to notify of the result
+   * @param owner the owner of the resume
    */
   public ImportResumeInteractor(
       ImportResumeDataAccessInterface resumeDataAccessObject,
-      ImportResumeOutputBoundary outputBoundary) {
+      ImportResumeOutputBoundary outputBoundary,
+      User owner) {
     this.resumeDataAccessObject = resumeDataAccessObject;
     this.outputBoundary = outputBoundary;
+    this.owner = owner;
   }
 
   @Override
@@ -49,7 +54,7 @@ public class ImportResumeInteractor implements ImportResumeInputBoundary {
     String name = inputData.getName();
     LocalDate date = LocalDate.now();
 
-    Resume resume = new Resume(id, name, date, pdf);
+    Resume resume = new Resume(id, owner, name, date, pdf);
     resumeDataAccessObject.save(resume);
 
     ImportResumeOutputData outputData =

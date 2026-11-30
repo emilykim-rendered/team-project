@@ -1,6 +1,6 @@
 package app;
 
-import data_access.InMemoryResumeDataAccessObject;
+import entity.User;
 import interface_adapter.ViewManagerModel;
 import interface_adapter.resume.CompletedResumeViewModel;
 import interface_adapter.resume.ResumeBuilderViewModel;
@@ -13,9 +13,13 @@ import interface_adapter.resume.import_resume.ImportResumeController;
 import interface_adapter.resume.import_resume.ImportResumePresenter;
 import interface_adapter.resume.view_resume.ViewResumeController;
 import interface_adapter.resume.view_resume.ViewResumePresenter;
+import use_case.resume.create_resume.CreateResumeDataAccessInterface;
 import use_case.resume.create_resume.CreateResumeInteractor;
+import use_case.resume.delete_resume.DeleteResumeDataAccessInterface;
 import use_case.resume.delete_resume.DeleteResumeInteractor;
+import use_case.resume.import_resume.ImportResumeDataAccessInterface;
 import use_case.resume.import_resume.ImportResumeInteractor;
+import use_case.resume.view_resume.ViewResumeDataAccessInterface;
 import use_case.resume.view_resume.ViewResumeInteractor;
 import view.CompletedResumeView;
 import view.ResumeBuilderView;
@@ -44,14 +48,15 @@ public class ResumeFeatureFactory {
    * Builds the Resume feature and wires its navigation.
    *
    * @param viewManagerModel shared navigation state for the whole app
+   * @param resumeDataAccessObject the DAO to persist resumes with; the caller (AppBuilder)
+   *     owns the concrete type, each interactor below still only sees its own narrow interface
+   * @param owner the profile's user every resume created/imported here belongs to
    */
-  public ResumeFeatureFactory(ViewManagerModel viewManagerModel) {
-
-    // 1. Create the shared data access object. The factory (composition
-    // root) is the one place allowed to know the concrete DAO type;
-    // each interactor below still only sees its own narrow interface.
-    InMemoryResumeDataAccessObject resumeDataAccessObject =
-        new InMemoryResumeDataAccessObject();
+  public <T extends CreateResumeDataAccessInterface
+      & ImportResumeDataAccessInterface
+      & DeleteResumeDataAccessInterface
+      & ViewResumeDataAccessInterface> ResumeFeatureFactory(
+      ViewManagerModel viewManagerModel, T resumeDataAccessObject, User owner) {
 
     // 2. Create the ViewModels.
     ResumeBuilderViewModel resumeBuilderViewModel =
@@ -63,17 +68,16 @@ public class ResumeFeatureFactory {
     SavedResumeViewModel savedResumeViewModel =
         new SavedResumeViewModel();
 
-    // 3. Create the View presenter and interactor right away: they are
+    // 3-4. Create the View presenter and interactor right away: they are
     // each used immediately below to build this.viewResumeController.
     ViewResumePresenter viewResumePresenter =
         new ViewResumePresenter(savedResumeViewModel);
 
-    // 4. Create the View interactor right away: it is used immediately
-    // below to build the field this.viewResumeController.
     ViewResumeInteractor viewResumeInteractor =
         new ViewResumeInteractor(
             resumeDataAccessObject,
-            viewResumePresenter);
+            viewResumePresenter,
+            owner);
 
     this.viewResumeController =
         new ViewResumeController(viewResumeInteractor);
@@ -89,21 +93,22 @@ public class ResumeFeatureFactory {
         new SavedResumeView(savedResumeViewModel);
 
     // 6. Create each remaining presenter, interactor and controller
-    // right where they are injected, so there is no gap between
-    // declaring a variable and using it.
+    // right where they are injected.
     resumeBuilderView.setCreateResumeController(
         new CreateResumeController(
             new CreateResumeInteractor(
                 resumeDataAccessObject,
                 new CreateResumePresenter(
-                    resumeBuilderViewModel, completedResumeViewModel))));
+                    resumeBuilderViewModel, completedResumeViewModel),
+                owner)));
 
     resumeBuilderView.setImportResumeController(
         new ImportResumeController(
             new ImportResumeInteractor(
                 resumeDataAccessObject,
                 new ImportResumePresenter(
-                    resumeBuilderViewModel, completedResumeViewModel))));
+                    resumeBuilderViewModel, completedResumeViewModel),
+                owner)));
 
     savedResumeView.setDeleteResumeController(
         new DeleteResumeController(
@@ -111,10 +116,7 @@ public class ResumeFeatureFactory {
                 resumeDataAccessObject,
                 new DeleteResumePresenter(savedResumeViewModel))));
 
-    // 7. Wire navigation. Views never reference each other directly;
-    // they only call back into the app layer through these callbacks
-    // and through the ViewManagerModel, which the ViewManager (built
-    // in AppBuilder) turns into CardLayout.show(...) calls.
+    // 7. Wire navigation.
     savedResumeView.setOnOpenBuilder(() ->
         goTo(viewManagerModel, BUILDER_VIEW));
 
@@ -127,8 +129,6 @@ public class ResumeFeatureFactory {
     completedResumeView.setOnSave(() ->
         refreshSavedResumesAndGoTo(viewManagerModel));
 
-    // A successful Create or Import populates CompletedResumeViewModel;
-    // when that happens, show the completed-resume screen.
     completedResumeViewModel.addListener(() ->
         goTo(viewManagerModel, COMPLETED_VIEW));
   }

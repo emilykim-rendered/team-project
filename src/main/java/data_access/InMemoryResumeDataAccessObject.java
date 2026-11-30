@@ -13,7 +13,7 @@ import use_case.resume.view_resume.ViewResumeDataAccessInterface;
 
 /**
  * In-memory implementation of the DAO for storing resume data. This implementation does
- * NOT persist data between runs of the program. TODO: should be saved with profile
+ * NOT persist data between runs of the program; see FileResumeDataAccess for the persisted one.
  */
 public class InMemoryResumeDataAccessObject
     implements CreateResumeDataAccessInterface,
@@ -34,8 +34,14 @@ public class InMemoryResumeDataAccessObject
   }
 
   @Override
-  public List<Resume> findAll() {
-    return new ArrayList<>(resumes.values());
+  public List<Resume> findAllByOwner(String ownerId) {
+    List<Resume> owned = new ArrayList<>();
+    for (Resume resume : resumes.values()) {
+      if (resume.getOwner().getUserId().equals(ownerId)) {
+        owned.add(resume);
+      }
+    }
+    return owned;
   }
 
   @Override

@@ -9,7 +9,9 @@ import java.util.List;
 public interface ViewResumeDataAccessInterface {
 
   /**
-   * Returns the list of all Resumes.
+   * Returns the list of Resumes belonging to the given owner.
+   *
+   * @param ownerId the id of the profile owner whose resumes should be listed.
    */
-  List<Resume> findAll();
+  List<Resume> findAllByOwner(String ownerId);
 }
