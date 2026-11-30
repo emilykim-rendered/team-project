@@ -10,6 +10,11 @@ public class ImportResumeController {
 
   private final ImportResumeInputBoundary importResumeUseCase;
 
+  /**
+   * Constructs the controller.
+   *
+   * @param importResumeUseCase the interactor to delegate to
+   */
   public ImportResumeController(
       ImportResumeInputBoundary importResumeUseCase) {
     this.importResumeUseCase = importResumeUseCase;
@@ -17,6 +22,7 @@ public class ImportResumeController {
 
   /**
    * Executes the Import Resume use case.
+   *
    * @param name the name to give the imported resume
    * @param pdf the bytes of the PDF file being imported
    */

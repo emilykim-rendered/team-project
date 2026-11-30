@@ -15,6 +15,11 @@ public class ResumePreviewPanel extends JPanel {
 
   private final JTextArea textArea = new JTextArea();
 
+  /**
+   * Constructs the panel.
+   *
+   * @param placeholder text shown before any real content is set
+   */
   public ResumePreviewPanel(String placeholder) {
     super(new BorderLayout());
 
@@ -34,6 +39,11 @@ public class ResumePreviewPanel extends JPanel {
     getAccessibleContext().setAccessibleName("Resume preview");
   }
 
+  /**
+   * Replaces the preview's text and scrolls back to the top.
+   *
+   * @param text the new preview text
+   */
   public void setPreviewText(String text) {
     textArea.setText(text);
     textArea.setCaretPosition(0);

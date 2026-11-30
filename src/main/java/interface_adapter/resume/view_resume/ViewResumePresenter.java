@@ -12,6 +12,11 @@ public class ViewResumePresenter implements ViewResumeOutputBoundary {
 
   private final SavedResumeViewModel savedResumeViewModel;
 
+  /**
+   * Constructs the presenter.
+   *
+   * @param savedResumeViewModel the view model to update with resumes
+   */
   public ViewResumePresenter(SavedResumeViewModel savedResumeViewModel) {
     this.savedResumeViewModel = savedResumeViewModel;
   }

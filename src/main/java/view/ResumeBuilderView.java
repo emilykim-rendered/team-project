@@ -63,6 +63,11 @@ public class ResumeBuilderView extends JPanel
   private ImportResumeController importResumeController;
   private Runnable onBack;
 
+  /**
+   * Constructs the view.
+   *
+   * @param viewModel the view model backing this screen
+   */
   public ResumeBuilderView(ResumeBuilderViewModel viewModel) {
     this.viewModel = viewModel;
     this.viewModel.addListener(this);

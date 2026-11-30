@@ -12,9 +12,15 @@ public class ResumeBuilderState {
   private byte[] pdf;
   private String error = "";
 
+  /** Creates an empty state. */
   public ResumeBuilderState() {
   }
 
+  /**
+   * Creates a defensive copy of another state.
+   *
+   * @param copy the state to copy
+   */
   public ResumeBuilderState(ResumeBuilderState copy) {
     this.name = copy.name;
     this.experience = copy.experience;

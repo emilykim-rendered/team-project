@@ -9,6 +9,11 @@ public class ViewResumeController {
 
   private final ViewResumeInputBoundary viewResumeUseCase;
 
+  /**
+   * Constructs the controller.
+   *
+   * @param viewResumeUseCase the interactor to delegate to
+   */
   public ViewResumeController(
       ViewResumeInputBoundary viewResumeUseCase) {
     this.viewResumeUseCase = viewResumeUseCase;

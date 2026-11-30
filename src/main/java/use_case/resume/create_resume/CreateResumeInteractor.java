@@ -12,6 +12,12 @@ public class CreateResumeInteractor implements CreateResumeInputBoundary {
   private final CreateResumeDataAccessInterface resumeDataAccessObject;
   private final CreateResumeOutputBoundary outputBoundary;
 
+  /**
+   * Constructs the interactor.
+   *
+   * @param resumeDataAccessObject the DAO used to persist the resume
+   * @param outputBoundary the presenter to notify of the result
+   */
   public CreateResumeInteractor(
       CreateResumeDataAccessInterface resumeDataAccessObject,
       CreateResumeOutputBoundary outputBoundary) {

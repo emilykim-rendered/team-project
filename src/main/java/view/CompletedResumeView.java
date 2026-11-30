@@ -44,6 +44,11 @@ public class CompletedResumeView extends JPanel
   private Runnable onBack;
   private Runnable onSave;
 
+  /**
+   * Constructs the view.
+   *
+   * @param viewModel the view model backing this screen
+   */
   public CompletedResumeView(CompletedResumeViewModel viewModel) {
     this.viewModel = viewModel;
     this.viewModel.addListener(this);

@@ -62,6 +62,11 @@ public class SavedResumeView extends JPanel
   private DeleteResumeController deleteResumeController;
   private Runnable onOpenBuilder;
 
+  /**
+   * Constructs the view.
+   *
+   * @param viewModel the view model backing this screen
+   */
   public SavedResumeView(SavedResumeViewModel viewModel) {
     this.viewModel = viewModel;
     this.viewModel.addListener(this);

@@ -10,6 +10,11 @@ public class CreateResumeController {
 
   private final CreateResumeInputBoundary createResumeUseCase;
 
+  /**
+   * Constructs the controller.
+   *
+   * @param createResumeUseCase the interactor to delegate to
+   */
   public CreateResumeController(
       CreateResumeInputBoundary createResumeUseCase) {
     this.createResumeUseCase = createResumeUseCase;
@@ -17,7 +22,8 @@ public class CreateResumeController {
 
   /**
    * Executes the Create Resume use case.
-   * @param name the name of the resume being generated
+   *
+   * @param name the name of the Resume being generated
    * @param pdf the generated PDF bytes
    */
   public void createResume(String name, byte[] pdf) {

@@ -11,6 +11,12 @@ public class ViewResumeInteractor implements ViewResumeInputBoundary {
   private final ViewResumeDataAccessInterface resumeDataAccessObject;
   private final ViewResumeOutputBoundary outputBoundary;
 
+  /**
+   * Constructs the interactor.
+   *
+   * @param resumeDataAccessObject the DAO used to fetch the resumes
+   * @param outputBoundary the presenter to notify of the result
+   */
   public ViewResumeInteractor(
       ViewResumeDataAccessInterface resumeDataAccessObject,
       ViewResumeOutputBoundary outputBoundary) {

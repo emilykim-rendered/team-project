@@ -15,6 +15,12 @@ public class ImportResumePresenter implements ImportResumeOutputBoundary {
   private final ResumeBuilderViewModel resumeBuilderViewModel;
   private final CompletedResumeViewModel completedResumeViewModel;
 
+  /**
+   * Constructs the presenter.
+   *
+   * @param resumeBuilderViewModel the builder view model to update on failure
+   * @param completedResumeViewModel the completed view model to update on success
+   */
   public ImportResumePresenter(
       ResumeBuilderViewModel resumeBuilderViewModel,
       CompletedResumeViewModel completedResumeViewModel) {

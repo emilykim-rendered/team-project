@@ -11,6 +11,13 @@ public class CreateResumeOutputData {
   private final String name;
   private final LocalDate date;
 
+  /**
+   * Constructs the output data.
+   *
+   * @param id the id of the generated resume
+   * @param name the name of the generated resume
+   * @param date the date it was generated
+   */
   public CreateResumeOutputData(String id, String name, LocalDate date) {
     this.id = id;
     this.name = name;

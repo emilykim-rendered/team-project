@@ -26,10 +26,16 @@ public class ResumeBuilderViewModel {
     this.state = state;
   }
 
+  /**
+   * Registers a listener for state changes.
+   *
+   * @param listener the listener to add
+   */
   public void addListener(ResumeBuilderViewModelListener listener) {
     listeners.add(listener);
   }
 
+  /** Notifies every registered listener that the state has changed. */
   public void notifyListeners() {
     for (ResumeBuilderViewModelListener listener : listeners) {
       listener.stateChanged();

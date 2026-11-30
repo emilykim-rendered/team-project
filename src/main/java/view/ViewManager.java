@@ -16,6 +16,13 @@ public class ViewManager implements PropertyChangeListener {
   private final CardLayout cardLayout;
   private final ViewManagerModel viewManagerModel;
 
+  /**
+   * Constructs the view manager.
+   *
+   * @param views the panel holding every screen under a CardLayout
+   * @param cardLayout the layout used to switch screens
+   * @param viewManagerModel reports which screen should be showing
+   */
   public ViewManager(JPanel views, CardLayout cardLayout,
                      ViewManagerModel viewManagerModel) {
     this.views = views;

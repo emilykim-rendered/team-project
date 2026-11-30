@@ -1,7 +1,6 @@
 package interface_adapter.resume;
 
 import entity.Resume;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,9 +12,15 @@ public class SavedResumeState {
   private List<Resume> resumes = new ArrayList<>();
   private String error = "";
 
+  /** Creates an empty state. */
   public SavedResumeState() {
   }
 
+  /**
+   * Creates a defensive copy of another state.
+   *
+   * @param copy the state to copy
+   */
   public SavedResumeState(SavedResumeState copy) {
     this.resumes = new ArrayList<>(copy.resumes);
     this.error = copy.error;

@@ -12,6 +12,12 @@ public class ImportResumeInteractor implements ImportResumeInputBoundary {
   private final ImportResumeDataAccessInterface resumeDataAccessObject;
   private final ImportResumeOutputBoundary outputBoundary;
 
+  /**
+   * Constructs the interactor.
+   *
+   * @param resumeDataAccessObject the DAO used to persist the resume
+   * @param outputBoundary the presenter to notify of the result
+   */
   public ImportResumeInteractor(
       ImportResumeDataAccessInterface resumeDataAccessObject,
       ImportResumeOutputBoundary outputBoundary) {

@@ -10,6 +10,11 @@ public class DeleteResumeController {
 
   private final DeleteResumeInputBoundary deleteResumeUseCase;
 
+  /**
+   * Constructs the controller.
+   *
+   * @param deleteResumeUseCase the interactor to delegate to
+   */
   public DeleteResumeController(
       DeleteResumeInputBoundary deleteResumeUseCase) {
     this.deleteResumeUseCase = deleteResumeUseCase;
@@ -17,7 +22,8 @@ public class DeleteResumeController {
 
   /**
    * Executes the Delete Resume use case.
-   * @param id the id of the resume to delete
+   *
+   * @param id the id of the Resume to delete
    */
   public void deleteResume(String id) {
     DeleteResumeInputData inputData =

@@ -7,6 +7,11 @@ public class DeleteResumeInputData {
 
   private final String id;
 
+  /**
+   * Constructs the input data.
+   *
+   * @param id the id of the resume to delete
+   */
   public DeleteResumeInputData(String id) {
     this.id = id;
   }

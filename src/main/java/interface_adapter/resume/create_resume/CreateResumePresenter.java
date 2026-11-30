@@ -15,6 +15,12 @@ public class CreateResumePresenter implements CreateResumeOutputBoundary {
   private final ResumeBuilderViewModel resumeBuilderViewModel;
   private final CompletedResumeViewModel completedResumeViewModel;
 
+  /**
+   * Constructs the presenter.
+   *
+   * @param resumeBuilderViewModel the builder view model to update on failure
+   * @param completedResumeViewModel the completed view model to update on success
+   */
   public CreateResumePresenter(
       ResumeBuilderViewModel resumeBuilderViewModel,
       CompletedResumeViewModel completedResumeViewModel) {

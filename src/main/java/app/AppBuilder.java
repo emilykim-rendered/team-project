@@ -22,6 +22,9 @@ public final class AppBuilder {
   private final CardLayout cardLayout = new CardLayout();
   private final ViewManagerModel viewManagerModel = new ViewManagerModel();
 
+  /**
+   * Constructs the builder and prepares the shared CardLayout panel.
+   * */
   public AppBuilder() {
     views.setLayout(cardLayout);
     views.setPreferredSize(new Dimension(900, 650));
@@ -59,6 +62,11 @@ public final class AppBuilder {
     return frame;
   }
 
+  /**
+   * Launches the Resume Manager application.
+   *
+   * @param args unused command-line arguments
+   */
   public static void main(String[] args) {
     SwingUtilities.invokeLater(() -> new AppBuilder().build().setVisible(true));
   }

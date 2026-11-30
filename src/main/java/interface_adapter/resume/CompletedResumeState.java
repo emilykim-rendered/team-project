@@ -13,9 +13,15 @@ public class CompletedResumeState {
   private byte[] pdf;
   private String error = "";
 
+  /** Creates an empty state. */
   public CompletedResumeState() {
   }
 
+  /**
+   * Creates a defensive copy of another state.
+   *
+   * @param copy the state to copy
+   */
   public CompletedResumeState(CompletedResumeState copy) {
     this.id = copy.id;
     this.name = copy.name;

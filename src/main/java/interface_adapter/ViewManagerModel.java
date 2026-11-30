@@ -27,6 +27,9 @@ public class ViewManagerModel {
     support.firePropertyChange("state", null, this.state);
   }
 
+  /**
+   * Registers a listener to be notified when the state changes.
+   * */
   public void addPropertyChangeListener(PropertyChangeListener listener) {
     support.addPropertyChangeListener(listener);
   }

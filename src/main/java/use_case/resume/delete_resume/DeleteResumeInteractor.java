@@ -11,6 +11,12 @@ public class DeleteResumeInteractor implements DeleteResumeInputBoundary {
   private final DeleteResumeDataAccessInterface resumeDataAccessObject;
   private final DeleteResumeOutputBoundary outputBoundary;
 
+  /**
+   * Constructs the interactor.
+   *
+   * @param resumeDataAccessObject the DAO used to delete the resume
+   * @param outputBoundary the presenter to notify of the result
+   */
   public DeleteResumeInteractor(
       DeleteResumeDataAccessInterface resumeDataAccessObject,
       DeleteResumeOutputBoundary outputBoundary) {

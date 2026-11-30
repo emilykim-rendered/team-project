@@ -3,11 +3,10 @@ package interface_adapter.resume.delete_resume;
 import entity.Resume;
 import interface_adapter.resume.SavedResumeState;
 import interface_adapter.resume.SavedResumeViewModel;
-import use_case.resume.delete_resume.DeleteResumeOutputBoundary;
-import use_case.resume.delete_resume.DeleteResumeOutputData;
-
 import java.util.ArrayList;
 import java.util.List;
+import use_case.resume.delete_resume.DeleteResumeOutputBoundary;
+import use_case.resume.delete_resume.DeleteResumeOutputData;
 
 /**
  * Presenter for the Delete Resume use case.
@@ -16,6 +15,11 @@ public class DeleteResumePresenter implements DeleteResumeOutputBoundary {
 
   private final SavedResumeViewModel savedResumeViewModel;
 
+  /**
+   * Constructs the presenter.
+   *
+   * @param savedResumeViewModel the view model to update with results
+   */
   public DeleteResumePresenter(SavedResumeViewModel savedResumeViewModel) {
     this.savedResumeViewModel = savedResumeViewModel;
   }

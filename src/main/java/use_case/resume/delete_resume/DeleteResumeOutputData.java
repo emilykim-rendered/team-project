@@ -7,6 +7,11 @@ public class DeleteResumeOutputData {
 
   private final String id;
 
+  /**
+   * Constructs the output data.
+   *
+   * @param id the id of the deleted resume
+   */
   public DeleteResumeOutputData(String id) {
     this.id = id;
   }

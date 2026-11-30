@@ -10,6 +10,11 @@ public class ViewResumeOutputData {
 
   private final List<Resume> resumes;
 
+  /**
+   * Constructs the output data.
+   *
+   * @param resumes the resumes to carry to the presenter
+   */
   public ViewResumeOutputData(List<Resume> resumes) {
     this.resumes = List.copyOf(resumes);
   }
